@@ -97,6 +97,13 @@ div.admonition-experiment .admonition-title {
     margin: 1.5em auto;
 }
 
+/* 取消 sphinxcontrib-mermaid 默认的 500px 固定高度，
+   避免宽而扁的流程图上下出现大片空白 */
+pre.mermaid > svg {
+    height: auto !important;
+    max-width: 100% !important;
+}
+
 /* Code-block captions */
 .code-block-caption {
     font-size: 13px;

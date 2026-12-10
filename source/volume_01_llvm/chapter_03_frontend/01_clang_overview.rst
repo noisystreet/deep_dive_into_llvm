@@ -190,8 +190,8 @@ LLVM 与 Clang 的关系
        style E fill:#ff9800,color:#fff
        style F fill:#4a9eff,color:#fff
 
-   Clang 是 LLVM 生态的"入口"——它将高级语言翻译为 LLVM IR，之后所有工作
-   （优化、代码生成）都由 LLVM 通用框架完成
+Clang 是 LLVM 生态的"入口"——它将高级语言翻译为 LLVM IR，之后所有工作
+（优化、代码生成）都由 LLVM 通用框架完成
 
 整个编译流水线中，Clang 只负责"源码 → IR"这一段，后续的优化和后端代码生成
 完全由 LLVM 的通用组件完成。这意味着： **一旦 IR 生成正确，Clang 不需要关心
