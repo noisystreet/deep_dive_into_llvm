@@ -82,7 +82,7 @@ JIT 后端选择：从 MCJIT 到 ORC 的演进
    一个函数（``-O0``），如果它被频繁调用，再重新编译为优化版本（``-O2``）。
    这类似于 Java JVM 的分层编译（C1/C2 编译器）。
 
-   在源码中的位置：`llvm/include/llvm/ExecutionEngine/Orc/LLJIT.h <file:///workspace/llvm-project/llvm/include/llvm/ExecutionEngine/Orc/LLJIT.h>`__
+   在源码中的位置：`llvm/include/llvm/ExecutionEngine/Orc/LLJIT.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/include/llvm/ExecutionEngine/Orc/LLJIT.h>`__
 
 调试选项
 ============
