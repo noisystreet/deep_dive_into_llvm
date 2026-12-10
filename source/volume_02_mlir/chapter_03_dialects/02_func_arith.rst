@@ -176,7 +176,7 @@ math Dialect
 ======================================
 
 三个 Dialect 的 Operation 都通过 ODS 声明。以 ``func.call`` 为例，
-`FuncOps.td <file:///workspace/llvm-project/mlir/include/mlir/Dialect/Func/IR/FuncOps.td>`__
+`FuncOps.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/Func/IR/FuncOps.td>`__
 中的描述：
 
 .. code-block:: text
@@ -195,7 +195,7 @@ Pass 可以通过 Interface 统一处理所有"函数调用"语义的 Op，而�
 ``func.call`` 、 ``llvm.call`` 等具体名称。Interface 的详细机制见 :ref:`mlir-05-05-03` 。
 
 ``arith`` Dialect 的基类定义在
-`ArithOps.td <file:///workspace/llvm-project/mlir/include/mlir/Dialect/Arith/IR/ArithOps.td>`__ ：
+`ArithOps.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/Arith/IR/ArithOps.td>`__ ：
 
 .. code-block:: text
 

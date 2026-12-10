@@ -158,8 +158,8 @@ Pass Pipeline 的高级用法
 ================================
 
 官方 ``mlir-opt`` 源码在
-`mlir-opt.cpp <file:///workspace/llvm-project/mlir/tools/mlir-opt/mlir-opt.cpp>`__ 。
-它调用 ``MlirOptMain`` （`MlirOptMain.h <file:///workspace/llvm-project/mlir/include/mlir/Tools/mlir-opt/MlirOptMain.h>`__），
+`mlir-opt.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/tools/mlir-opt/mlir-opt.cpp>`__ 。
+它调用 ``MlirOptMain`` （`MlirOptMain.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Tools/mlir-opt/MlirOptMain.h>`__），
 完成三件事：
 
 1. 通过 ``registerAllPasses()`` 注册所有内置 Pass

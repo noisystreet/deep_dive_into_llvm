@@ -140,7 +140,7 @@ MyDSL 的设计思路与 LLVM 官方 Toy Tutorial 完全一致。Toy 是 MLIR �
    └── Ch7/   # 接入 JIT 执行
 
 Toy Tutorial 源码入口：
-`mlir/examples/toy/README.md <file:///workspace/llvm-project/mlir/examples/toy/README.md>`__
+`mlir/examples/toy/README.md <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/examples/toy/README.md>`__
 
 Ch7 的 ``LowerToLLVM.cpp`` 展示了自定义 Dialect 降级的标准写法——
 用 ``RewritePatternSet`` 将 ``toy.print`` 等操作替换为 ``llvm`` 操作，

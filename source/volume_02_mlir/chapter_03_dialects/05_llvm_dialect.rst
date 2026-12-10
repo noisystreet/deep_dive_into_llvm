@@ -160,7 +160,7 @@ LLVM Dialect 也可以包含 GPU 相关的操作，如 LLVM 内建函数：
 ================================
 
 LLVM Dialect 的操作定义在
-`LLVMOps.td <file:///workspace/llvm-project/mlir/include/mlir/Dialect/LLVMIR/LLVMOps.td>`__ 。
+`LLVMOps.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/LLVMIR/LLVMOps.td>`__ 。
 设计原则是 **一对一映射 LLVM IR**——每个 MLIR 操作都有明确的 LLVM IR 对应物，
 这使得 ``mlir-translate`` 的翻译逻辑高度机械化。
 
@@ -172,7 +172,7 @@ LLVM Dialect 的操作定义在
 ================================
 
 MLIR → LLVM IR 的翻译由
-`ModuleTranslation.cpp <file:///workspace/llvm-project/mlir/lib/Target/LLVMIR/ModuleTranslation.cpp>`__
+`ModuleTranslation.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Target/LLVMIR/ModuleTranslation.cpp>`__
 实现。文件头注释：
 
 .. code-block:: text

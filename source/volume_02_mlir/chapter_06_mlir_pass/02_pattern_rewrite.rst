@@ -221,9 +221,9 @@ Canonicalizer Pass 中被自动应用。
 ======================================
 
 Pattern Rewrite 的贪心驱动器实现在
-`GreedyPatternRewriteDriver.cpp <file:///workspace/llvm-project/mlir/lib/Transforms/Utils/GreedyPatternRewriteDriver.cpp>`__ 。
+`GreedyPatternRewriteDriver.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Transforms/Utils/GreedyPatternRewriteDriver.cpp>`__ 。
 Pattern 基类定义在
-`PatternMatch.h <file:///workspace/llvm-project/mlir/include/mlir/IR/PatternMatch.h>`__ 。
+`PatternMatch.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/PatternMatch.h>`__ 。
 
 工作流程：
 
@@ -233,7 +233,7 @@ Pattern 基类定义在
 4. 重复直到没有 Pattern 能再匹配
 
 Canonicalizer Pass 的实现在
-`Canonicalizer.cpp <file:///workspace/llvm-project/mlir/lib/Transforms/Canonicalizer.cpp>`__ ，
+`Canonicalizer.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Transforms/Canonicalizer.cpp>`__ ，
 它收集所有 Dialect 注册的 Canonicalization Pattern 并交给贪心驱动器执行。
 
 动手验证

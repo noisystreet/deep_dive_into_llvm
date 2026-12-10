@@ -25,17 +25,19 @@ source/
 │   ├── chapter_09_tools/      # LLVM 工具链
 │   ├── chapter_10_advanced/   # 进阶与实战
 │   └── appendix/              # 附录
-└── volume_02_mlir/              # 第二卷：MLIR
-    ├── chapter_01_mlir_overview/    # MLIR 概述
-    ├── chapter_02_core_concepts/    # 核心概念
-    ├── chapter_03_dialects/         # 内置 Dialect
-    ├── chapter_04_ods/              # ODS 与 TableGen
-    ├── chapter_05_mlir_pass/        # Pass 框架
-    ├── chapter_06_lowering/         # Lowering
-    ├── chapter_07_mlir_ml_frameworks/  # ML 框架集成
-    ├── chapter_08_custom_dialect/   # 自定义 Dialect
-    ├── chapter_09_mlir_tools/       # MLIR 工具链
-    └── chapter_10_mlir_advanced/    # 进阶主题
+└── volume_02_mlir/                 # 第二卷：MLIR
+    ├── chapter_01_mlir_overview/       # MLIR 概述
+    ├── chapter_02_core_concepts/       # 核心概念
+    ├── chapter_03_dialects/            # 内置 Dialect
+    ├── chapter_04_extra_dialects/      # 更多重要 Dialect
+    ├── chapter_05_ods/                 # ODS 与 TableGen
+    ├── chapter_06_mlir_pass/           # Pass 框架
+    ├── chapter_07_lowering/            # Lowering
+    ├── chapter_08_mlir_ml_frameworks/  # ML 框架集成
+    ├── chapter_09_custom_dialect/      # 自定义 Dialect
+    ├── chapter_10_mlir_tools/          # MLIR 工具链
+    ├── chapter_11_mlir_advanced/       # 进阶主题
+    └── appendix/                       # 附录
 
 examples/                      # 可运行示例代码
 llvm-project/                  # LLVM 源码（.gitignore，需单独克隆）

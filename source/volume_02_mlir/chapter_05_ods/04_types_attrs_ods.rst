@@ -172,7 +172,7 @@ MLIR 的 Type 和 Attribute 采用 **uniquing** （唯一化）存储——相�
 
 自定义 Type 和 Attribute 通过 ODS 的 ``TypeDef`` 和 ``AttrDef`` 类定义，
 生成逻辑与 ``Op`` 类似。内置类型的唯一化实现在
-`StorageUniquer.h <file:///workspace/llvm-project/mlir/include/mlir/Support/StorageUniquer.h>`__ 。
+`StorageUniquer.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Support/StorageUniquer.h>`__ 。
 
 LLVM Dialect 的 ``!llvm.struct<...>`` 类型就是参数化 Type 的典型应用——
 memref 降级时生成的描述符结构体，详见 :ref:`mlir-11-06-03` 。

@@ -156,7 +156,7 @@ mlir-gpu-runner
 ================================
 
 GPU Dialect 的操作定义在
-`GPUBase.td <file:///workspace/llvm-project/mlir/include/mlir/Dialect/GPU/IR/GPUBase.td>`__ 。
+`GPUBase.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/GPU/IR/GPUBase.td>`__ 。
 ``gpu.launch`` 封装了 kernel 启动语义， ``gpu.thread_id`` 等操作提供了
 与 CUDA 线程模型对应但不绑定具体后端的抽象。
 

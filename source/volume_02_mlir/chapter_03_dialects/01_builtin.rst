@@ -176,7 +176,7 @@ FunctionType
 ======================================
 
 ``builtin`` Dialect 的操作定义在
-`BuiltinOps.td <file:///workspace/llvm-project/mlir/include/mlir/IR/BuiltinOps.td>`__ 。
+`BuiltinOps.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/BuiltinOps.td>`__ 。
 
 ``ModuleOp`` 的 TableGen 描述非常精炼：
 

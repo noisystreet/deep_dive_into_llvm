@@ -124,18 +124,18 @@ LLVM 各阶段的产物。
      %x = alloca i32, align 4
      %y = alloca i32, align 4
      %result = alloca i32, align 4
-     store i32 42, i32* %x, align 4
-     store i32 58, i32* %y, align 4
-     %0 = load i32, i32* %x, align 4
-     %1 = load i32, i32* %y, align 4
+     store i32 42, ptr %x, align 4
+     store i32 58, ptr %y, align 4
+     %0 = load i32, ptr %x, align 4
+     %1 = load i32, ptr %y, align 4
      %call = call i32 @add(i32 %0, i32 %1)
-     store i32 %call, i32* %result, align 4
-     %2 = load i32, i32* %result, align 4
-     %call1 = call i32 (i8*, ...) @printf(i8* noundef getelementptr inbounds ([12 x i8], [12 x i8]* @.str, i64 0, i64 0), i32 %2)
+     store i32 %call, ptr %result, align 4
+     %2 = load i32, ptr %result, align 4
+     %call1 = call i32 (ptr, ...) @printf(ptr noundef getelementptr inbounds ([12 x i8], ptr @.str, i64 0, i64 0), i32 %2)
      ret i32 0
    }
 
-   declare i32 @printf(i8*, ...)
+   declare i32 @printf(ptr, ...)
 
 注意到几个关键点：
 
@@ -143,6 +143,8 @@ LLVM 各阶段的产物。
 - **``target triple``** 指定了目标三元组（CPU-厂商-操作系统）
 - 每个函数有明确的 ``define`` 或 ``declare`` 声明
 - 全局常量 ``@.str`` 是只读的字符串常量
+- **``ptr``** 是 opaque pointer（不透明指针）：从 LLVM 17 起，IR 中的指针不再携带被指向的类型，
+  ``load`` / ``store`` 由指令本身说明访问的数据类型
 - **``nsw``** 标记表示 ``add`` 指令不会发生有符号溢出（no signed wrap），帮助优化器做更激进的变换
 
 **第 2 步：生成 LLVM bitcode（二进制形态）**
@@ -229,7 +231,7 @@ Clang 编译时默认会运行一系列优化 Pass。但如果我们想 **单独
    define i32 @main() {
    entry:
      %call = call i32 @add(i32 42, i32 58)
-     %call1 = call i32 (i8*, ...) @printf(i8* noundef getelementptr inbounds (...), i32 %call)
+     %call1 = call i32 (ptr, ...) @printf(ptr noundef getelementptr inbounds (...), i32 %call)
      ret i32 0
    }
 

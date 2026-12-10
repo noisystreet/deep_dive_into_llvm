@@ -196,7 +196,7 @@ ODS 定义，然后根据不同的命令行选项生成对应的 C++ 代码。
 ================================
 
 ``mlir-tblgen`` 是 MLIR 专用的 TableGen 后端，实现位于
-`MlirTblgenMain.cpp <file:///workspace/llvm-project/mlir/tools/mlir-tblgen/MlirTblgenMain.cpp>`__ ，
+`MlirTblgenMain.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Tools/mlir-tblgen/MlirTblgenMain.cpp>`__ ，
 与第一卷
 :ref:`chapter-06-05-code-generation` 中的 ``llvm-tblgen`` 一脉相承。
 
@@ -220,7 +220,7 @@ ODS 定义，然后根据不同的命令行选项生成对应的 C++ 代码。
 
 Toy Tutorial 的 CMake 构建自动调用这些生成器——
 查看
-`Ch3/CMakeLists.txt <file:///workspace/llvm-project/mlir/examples/toy/Ch3/CMakeLists.txt>`__
+`Ch3/CMakeLists.txt <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/examples/toy/Ch3/CMakeLists.txt>`__
 可以看到完整的集成方式。
 
 动手验证

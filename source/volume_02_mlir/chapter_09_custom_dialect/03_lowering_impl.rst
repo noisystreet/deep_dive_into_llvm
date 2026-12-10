@@ -189,7 +189,7 @@
 
 MyDSL 的 ``OpRewritePattern`` 写法与 Toy Ch6 的 ``OpConversionPattern`` 一脉相承。
 Toy 的 ``PrintOpLowering`` 定义在
-`LowerToLLVM.cpp <file:///workspace/llvm-project/mlir/examples/toy/Ch6/mlir/LowerToLLVM.cpp>`__ ：
+`LowerToLLVM.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/examples/toy/Ch6/mlir/LowerToLLVM.cpp>`__ ：
 
 .. code-block:: text
 
@@ -219,7 +219,7 @@ Toy Ch6 的 ``ToyToLLVMLoweringPass`` 展示了完整管道的注册方式：
 ======================================
 
 ``applyPatternsAndFoldGreedily`` 的实现在
-`GreedyPatternRewriteDriver.cpp <file:///workspace/llvm-project/mlir/lib/Transforms/Utils/GreedyPatternRewriteDriver.cpp>`__ 。
+`GreedyPatternRewriteDriver.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Transforms/Utils/GreedyPatternRewriteDriver.cpp>`__ 。
 它反复遍历 IR，对每个 Operation 尝试匹配已注册的 Pattern，直到不动点。
 
 MyDSL 的 ``MacOpLowering::matchAndRewrite`` 遵循标准三步：

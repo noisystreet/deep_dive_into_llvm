@@ -192,11 +192,11 @@ MLIR 框架内置了一些常用类型（如 ``IntegerType`` 、 ``FloatType`` �
 ======================================
 
 MLIR 的类型系统定义在
-`Types.h <file:///workspace/llvm-project/mlir/include/mlir/IR/Types.h>`__ 和
-`BuiltinTypes.h <file:///workspace/llvm-project/mlir/include/mlir/IR/BuiltinTypes.h>`__ 。
+`Types.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/Types.h>`__ 和
+`BuiltinTypes.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/BuiltinTypes.h>`__ 。
 
 Attribute 定义在
-`Attributes.h <file:///workspace/llvm-project/mlir/include/mlir/IR/Attributes.h>`__ 。
+`Attributes.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/Attributes.h>`__ 。
 
 关键设计是 **StorageUniquer** 机制：相同的 Type 或 Attribute 在内存中
 只存一份，通过指针比较即可判等——这与 LLVM 的 ``Type`` 唯一化策略一致。

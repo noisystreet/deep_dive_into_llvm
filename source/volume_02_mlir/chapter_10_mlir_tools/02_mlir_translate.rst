@@ -140,7 +140,7 @@ MLIR Bytecode 格式比文本格式更紧凑，适合生产环境部署。
 ================================
 
 ``--mlir-to-llvmir`` 通道的核心是
-`ModuleTranslation.cpp <file:///workspace/llvm-project/mlir/lib/Target/LLVMIR/ModuleTranslation.cpp>`__ 。
+`ModuleTranslation.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Target/LLVMIR/ModuleTranslation.cpp>`__ 。
 文件头注释：
 
 .. code-block:: text

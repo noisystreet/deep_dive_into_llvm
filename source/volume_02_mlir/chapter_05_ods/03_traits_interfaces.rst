@@ -221,7 +221,7 @@ Traits vs Interfaces 的选择
 ======================================
 
 Trait 的 ODS 定义在
-`OpBase.td <file:///workspace/llvm-project/mlir/include/mlir/IR/OpBase.td>`__ 中，
+`OpBase.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/OpBase.td>`__ 中，
 Interface 通过 ``OpInterface`` 类在 ``.td`` 文件中声明方法签名，
 由 ``mlir-tblgen`` 生成 C++ 虚接口。
 
@@ -232,7 +232,7 @@ Interface 通过 ``OpInterface`` 类在 ``.td`` 文件中声明方法签名，
 ``LoopLikeOpInterface`` 则抽象了所有"类循环"操作的公共方法
 （ ``getLoopInductionVars()`` 、 ``getLoopBounds()`` 等），
 定义见
-`LoopLikeInterface.td <file:///workspace/llvm-project/mlir/include/mlir/Interfaces/LoopLikeInterface.td>`__ ，
+`LoopLikeInterface.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Interfaces/LoopLikeInterface.td>`__ ，
 使得循环优化 Pass 可以统一处理 ``scf.for`` 、 ``affine.for`` 等不同 Op。
 
 动手验证

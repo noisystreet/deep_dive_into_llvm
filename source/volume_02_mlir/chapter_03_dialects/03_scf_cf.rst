@@ -168,7 +168,7 @@ scf → cf 的降级
 ======================================
 
 ``scf.for`` 的 ODS 定义在
-`SCFOps.td <file:///workspace/llvm-project/mlir/include/mlir/Dialect/SCF/IR/SCFOps.td>`__ 。
+`SCFOps.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/SCF/IR/SCFOps.td>`__ 。
 它实现了 ``RegionBranchOpInterface`` ——告诉 MLIR 框架这个 Op 的 Region
 如何与外部控制流交互。
 
@@ -178,7 +178,7 @@ scf → cf 的降级
 中 LoopInfo 试图恢复的信息，而 scf 在 IR 层面直接保留了它。
 
 ``cf`` 的底层分支定义在
-`ControlFlowOps.td <file:///workspace/llvm-project/mlir/include/mlir/Dialect/ControlFlow/IR/ControlFlowOps.td>`__ 。
+`ControlFlowOps.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/ControlFlow/IR/ControlFlowOps.td>`__ 。
 ``cf.cond_br`` 通过 Block 参数传递值，等价于 LLVM IR 的 PHI 节点语义，
 但以一种更显式的 CFG 形式呈现。
 
@@ -186,7 +186,7 @@ scf → cf 的降级
 ======================================
 
 降级实现详见 :ref:`mlir-11-06-03` 中分析的
-`SCFToControlFlow.cpp <file:///workspace/llvm-project/mlir/lib/Conversion/SCFToControlFlow/SCFToControlFlow.cpp>`__ 。
+`SCFToControlFlow.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Conversion/SCFToControlFlow/SCFToControlFlow.cpp>`__ 。
 其核心不变量值得在此重申：生成的 CFG 子图有单一入口和单一出口，
 循环携带值通过条件块的 Block 参数在所有后继块中可见。
 

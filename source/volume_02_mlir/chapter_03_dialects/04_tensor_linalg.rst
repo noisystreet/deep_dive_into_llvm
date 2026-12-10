@@ -183,7 +183,7 @@ Bufferization：tensor → memref
 ======================================
 
 ``linalg.generic`` 是 MLIR 中最精巧的抽象之一。它的 ODS 定义在
-`LinalgStructuredOps.td <file:///workspace/llvm-project/mlir/include/mlir/Dialect/Linalg/IR/LinalgStructuredOps.td>`__ ，
+`LinalgStructuredOps.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/Linalg/IR/LinalgStructuredOps.td>`__ ，
 核心字段 ``indexing_maps`` 和 ``iterator_types`` 将 **循环结构** 与 **计算内核**
 解耦：
 
@@ -202,10 +202,10 @@ Tiling/Fusion 优化正是建立在这个语义之上。
 ======================================
 
 Bufferization 的三阶段分析见 :ref:`mlir-11-06-02` 中对
-`OneShotAnalysis.cpp <file:///workspace/llvm-project/mlir/lib/Dialect/Bufferization/Transforms/OneShotAnalysis.cpp>`__
+`OneShotAnalysis.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Dialect/Bufferization/Transforms/OneShotAnalysis.cpp>`__
 的解读。
 
-循环展开则由 `Loops.cpp <file:///workspace/llvm-project/mlir/lib/Dialect/Linalg/Transforms/Loops.cpp>`__
+循环展开则由 `Loops.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Dialect/Linalg/Transforms/Loops.cpp>`__
 中的 ``inlineRegionAndEmitStore`` 驱动：对每个循环索引，从 memref 加载元素，
 克隆 region 计算，再 store 结果。
 

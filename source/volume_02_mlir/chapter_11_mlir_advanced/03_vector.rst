@@ -150,13 +150,13 @@ Vector Dialect 最终映射为 LLVM IR 中的向量类型：
 Vector Dialect 的降级不是一步完成的，源码中明确拆为两个阶段：
 
 **阶段 1：多维向量合法化** —— ``VectorToSCF.cpp``
-（`VectorToSCF.cpp <file:///workspace/llvm-project/mlir/lib/Conversion/VectorToSCF/VectorToSCF.cpp>`__）
+（`VectorToSCF.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Conversion/VectorToSCF/VectorToSCF.cpp>`__）
 
 将 ``vector<2x4xf32>`` 这样的多维向量拆为嵌套循环 + 一维向量操作。
 这是因为大多数硬件 SIMD 指令面向一维向量。
 
 **阶段 2：向量 → LLVM** —— ``ConvertVectorToLLVM.cpp``
-（`ConvertVectorToLLVM.cpp <file:///workspace/llvm-project/mlir/lib/Conversion/VectorToLLVM/ConvertVectorToLLVM.cpp>`__）
+（`ConvertVectorToLLVM.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Conversion/VectorToLLVM/ConvertVectorToLLVM.cpp>`__）
 
 将一维 ``vector<4xf32>`` 映射为 LLVM IR 的 ``<4 x float>`` 类型，
 最终由 LLVM 后端的向量化 Pass 或指令选择生成 ``vaddps`` 等机器指令。

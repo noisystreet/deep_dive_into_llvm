@@ -155,7 +155,7 @@ LLVM 的 **结构化类型** ：
 ======================================
 
 ``--convert-scf-to-cf`` 的实现位于
-`SCFToControlFlow.cpp <file:///workspace/llvm-project/mlir/lib/Conversion/SCFToControlFlow/SCFToControlFlow.cpp>`__。
+`SCFToControlFlow.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Conversion/SCFToControlFlow/SCFToControlFlow.cpp>`__。
 
 这个文件最值得读的不是某个函数，而是第 43–61 行的 **设计注释** 。
 它用 ASCII 图描述了 ``scf.for`` 降级后的 CFG 结构，并维护三个不变量：
@@ -176,7 +176,7 @@ LLVM IR 基本块和 PHI 节点有异曲同工之妙：MLIR 用 Region 保留了
 ======================================
 
 ``--convert-arith-to-llvm`` 由
-`ArithToLLVM.cpp <file:///workspace/llvm-project/mlir/lib/Conversion/ArithToLLVM/ArithToLLVM.cpp>`__
+`ArithToLLVM.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Conversion/ArithToLLVM/ArithToLLVM.cpp>`__
 实现。它的核心是一组 **Pattern**——每个 Pattern 匹配一个 ``arith`` 操作，
 替换为对应的 ``llvm`` 操作。
 
@@ -196,7 +196,7 @@ Pattern Rewrite 框架完全一致。
 func 与 memref 的降级要点
 ==============================
 
-**func → llvm** ：`FuncToLLVM.cpp <file:///workspace/llvm-project/mlir/lib/Conversion/FuncToLLVM/FuncToLLVM.cpp>`__
+**func → llvm** ：`FuncToLLVM.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Conversion/FuncToLLVM/FuncToLLVM.cpp>`__
 将 ``func.func`` 转为 ``llvm.func`` ，调用约定由 ``LLVMConversionTarget`` 统一管理。
 
 **memref → llvm** ： ``memref`` 在 LLVM Dialect 中被表示为描述符结构体

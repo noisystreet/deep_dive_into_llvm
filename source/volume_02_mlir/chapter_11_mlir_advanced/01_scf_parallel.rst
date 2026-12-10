@@ -149,7 +149,7 @@ GPU 后端：
 ======================================
 
 ``scf.parallel`` 定义在
-`SCFOps.td <file:///workspace/llvm-project/mlir/include/mlir/Dialect/SCF/IR/SCFOps.td>`__ 。
+`SCFOps.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/SCF/IR/SCFOps.td>`__ 。
 与 ``scf.for`` 的关键区别是： ``iterator_types`` 标记为 ``parallel`` 的维度
 **没有跨迭代依赖** ，优化器可以安全地映射为 OpenMP 的 ``#pragma omp parallel for``
 或 GPU 的线程网格。

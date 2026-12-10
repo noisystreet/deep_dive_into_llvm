@@ -148,9 +148,9 @@ SSA 的核心约束是： **每个变量（在 LLVM IR 中称为"值"）只被�
 
 核心数据结构（都在 ``llvm/include/llvm/IR/`` 中定义）：
 
-- ``llvm::Module`` （`:file:///workspace/llvm-project/llvm/include/llvm/IR/Module.h`）— 
+- ``llvm::Module`` （`Module.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/include/llvm/IR/Module.h>`__）— 
   一个编译单元（通常对应一个源文件）的顶层容器，包含函数、全局变量、元数据等
-- ``llvm::Function`` （`:file:///workspace/llvm-project/llvm/include/llvm/IR/Function.h`）— 
+- ``llvm::Function`` （`Function.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/include/llvm/IR/Function.h>`__）— 
   表示一个函数，包含多个 BasicBlock。函数可以有参数、属性（如 ``noreturn`` 、 ``readonly`` ）
 - ``llvm::BasicBlock`` — 基本块，包含一系列指令序列，以控制流终止指令结束
 - ``llvm::Instruction``\ — 单条指令的操作码和操作数。Instruction 有大量子类，

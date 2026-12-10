@@ -180,7 +180,7 @@ CMake 配置
 ================================
 
 MyDSL 的 ODS 定义模式与 Toy Tutorial Ch3 完全一致。Toy 的 ``MulOp`` 定义在
-`Ops.td <file:///workspace/llvm-project/mlir/examples/toy/Ch3/include/toy/Ops.td>`__ ：
+`Ops.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/examples/toy/Ch3/include/toy/Ops.td>`__ ：
 
 .. code-block:: text
 

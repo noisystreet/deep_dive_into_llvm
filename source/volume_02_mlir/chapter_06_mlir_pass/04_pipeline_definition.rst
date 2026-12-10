@@ -206,7 +206,7 @@ MLIR 内置的常用 Pass
 
 Pass Pipeline 的 TableGen 定义遵循 ``Passes.td`` 模式，生成的注册代码
 由 ``mlir-tblgen`` 自动产出。MLIR 内置的 Conversion Pipeline 定义在
-`Conversion/Passes.td <file:///workspace/llvm-project/mlir/include/mlir/Conversion/Passes.td>`__ 。
+`Conversion/Passes.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Conversion/Passes.td>`__ 。
 
 Toy Ch7 的 ``toyc.cpp`` 展示了手写 Pipeline 的完整范例——
 先 ``createCanonicalizerPass()`` ，再 Toy 自定义降级 Pass，

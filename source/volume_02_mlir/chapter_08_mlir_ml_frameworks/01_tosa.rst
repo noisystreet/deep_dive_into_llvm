@@ -153,7 +153,7 @@ TOSA 的降级路径：
 ================================
 
 TOSA Dialect 的操作定义在
-`TosaOpBase.td <file:///workspace/llvm-project/mlir/include/mlir/Dialect/Tosa/IR/TosaOpBase.td>`__ 。
+`TosaOpBase.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/Tosa/IR/TosaOpBase.td>`__ 。
 其设计强调 **推理部署**——操作集小而稳定，每个 Op 的 ``summary`` 和
 ``description`` 都明确标注了量化支持和形状约束。
 

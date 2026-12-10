@@ -180,7 +180,7 @@ CMake 配置
 
 MyDSL 的 ``mydsl-opt`` 集成模式与 Toy Ch7 的 ``toyc.cpp`` 完全对应。
 Toy 编译器入口在
-`toyc.cpp <file:///workspace/llvm-project/mlir/examples/toy/Ch7/toyc.cpp>`__ ，
+`toyc.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/examples/toy/Ch7/toyc.cpp>`__ ，
 其核心流程：
 
 .. code-block:: text
@@ -198,9 +198,9 @@ Toy 的 ``toyc`` 则覆盖全部五步，是** 端到端编译器 ** 。
 ================================
 
 ``mlir-opt`` 的入口函数是 ``MlirOptMain`` ，定义在
-`MlirOptMain.h <file:///workspace/llvm-project/mlir/include/mlir/Tools/mlir-opt/MlirOptMain.h>`__ 。
+`MlirOptMain.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Tools/mlir-opt/MlirOptMain.h>`__ 。
 官方 ``mlir-opt`` 工具在
-`mlir-opt.cpp <file:///workspace/llvm-project/mlir/tools/mlir-opt/mlir-opt.cpp>`__
+`mlir-opt.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/tools/mlir-opt/mlir-opt.cpp>`__
 中调用它，传入 ``DialectRegistry`` 和已注册的 Pass。
 
 自定义 ``mydsl-opt`` 只需多做两件事：

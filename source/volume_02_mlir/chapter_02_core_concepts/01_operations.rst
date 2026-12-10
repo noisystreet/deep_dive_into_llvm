@@ -208,7 +208,7 @@ Operation 的验证
 ======================================
 
 ``Operation`` 是 MLIR 最核心的类，定义在
-`Operation.h <file:///workspace/llvm-project/mlir/include/mlir/IR/Operation.h>`__ 。
+`Operation.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/Operation.h>`__ 。
 
 源码注释揭示了一个精巧的内存布局设计：
 

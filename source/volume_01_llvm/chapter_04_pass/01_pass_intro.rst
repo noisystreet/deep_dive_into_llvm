@@ -163,8 +163,8 @@ LLVM 有两代 Pass 管理器： **Legacy Pass Manager** （已弃用）和 **Ne
 
 Pass 的基类定义在 LLVM 源码中：
 
-- `llvm/include/llvm/IR/PassManager.h <file:///workspace/llvm-project/llvm/include/llvm/IR/PassManager.h>`__ —— New PM 的核心接口
-- `llvm/include/llvm/Pass.h <file:///workspace/llvm-project/llvm/include/llvm/Pass.h>`__ —— Legacy PM 的核心接口
+- `llvm/include/llvm/IR/PassManager.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/include/llvm/IR/PassManager.h>`__ —— New PM 的核心接口
+- `llvm/include/llvm/Pass.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/include/llvm/Pass.h>`__ —— Legacy PM 的核心接口
 
 .. code-block:: cpp
 

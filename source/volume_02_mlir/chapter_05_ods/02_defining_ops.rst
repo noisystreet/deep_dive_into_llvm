@@ -199,7 +199,7 @@ Op 的文档属性
 ================================
 
 Toy Ch3 的 ``MulOp`` 是 ODS 定义 Operation 的标准范例，见
-`Ops.td <file:///workspace/llvm-project/mlir/examples/toy/Ch3/include/toy/Ops.td>`__ ：
+`Ops.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/examples/toy/Ch3/include/toy/Ops.td>`__ ：
 
 .. code-block:: text
 

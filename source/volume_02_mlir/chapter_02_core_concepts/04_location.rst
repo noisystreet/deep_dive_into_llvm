@@ -152,7 +152,7 @@ MLIR 的位置信息不是简单的字符串，而是一棵可遍历的属性树
    These classes provide the ability to relate MLIR objects back to source
    location position information.
 
-（`Location.h <file:///workspace/llvm-project/mlir/include/mlir/IR/Location.h>`__）
+（`Location.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/Location.h>`__）
 
 ``LocationAttr`` 是所有位置类型的锚点。它提供 ``walk()`` 方法，
 以先序遍历的方式访问嵌套的位置节点——这正是 ``FusedLoc`` 融合多级

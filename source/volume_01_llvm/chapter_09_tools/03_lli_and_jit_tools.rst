@@ -40,10 +40,10 @@ JIT 的优势在于：
 
    # 将 IR 保存为文本，用 lli 运行
    $ cat hello.ll
-   declare i32 @printf(i8*, ...)
-   @fmt = constant [13 x i8] c"Hello, LLVM!\0A\00"
+   declare i32 @printf(ptr, ...)
+   @fmt = constant [14 x i8] c"Hello, LLVM!\0A\00"
    define i32 @main() {
-       call i32 @printf(i8* getelementptr inbounds ([13 x i8], [13 x i8]* @fmt, i32 0, i32 0))
+       call i32 (ptr, ...) @printf(ptr getelementptr inbounds ([14 x i8], ptr @fmt, i32 0, i32 0))
        ret i32 0
    }
    $ lli hello.ll
@@ -203,7 +203,7 @@ JIT 场景下的性能分析
 在源码中的位置
 ====================
 
-`llvm/tools/lli/lli.cpp <file:///workspace/llvm-project/llvm/tools/lli/lli.cpp>`__
+`llvm/tools/lli/lli.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/tools/lli/lli.cpp>`__
 
 ``lli`` 的源码演示了如何基于 LLJIT 构建一个最小化的 JIT 执行器——
 它比第 8 章中自定义 JIT 的示例还要简单。如果你想理解 JIT 的工作原理，

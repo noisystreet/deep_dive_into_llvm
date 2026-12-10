@@ -85,7 +85,7 @@
 
    %val = load i32, ptr %int_ptr, !tbaa !2
    store float 1.0, ptr %float_ptr, !tbaa !3
-   ; 优化器知道 int* 和 float* 不会指向同一个对象
+   ; 优化器知道对 int 和 float 的访问不会指向同一个对象
 
 **例：!range**
 

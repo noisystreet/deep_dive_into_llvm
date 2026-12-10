@@ -143,8 +143,8 @@ mlir-cpu-runner
 ======================================
 
 ``mlir-cpu-runner`` 的实现在
-`JitRunner.cpp <file:///workspace/llvm-project/mlir/lib/ExecutionEngine/JitRunner.cpp>`__ 。
-它内部调用 ``ExecutionEngine::create`` （`ExecutionEngine.cpp <file:///workspace/llvm-project/mlir/lib/ExecutionEngine/ExecutionEngine.cpp>`__），
+`JitRunner.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/ExecutionEngine/JitRunner.cpp>`__ 。
+它内部调用 ``ExecutionEngine::create`` （`ExecutionEngine.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/ExecutionEngine/ExecutionEngine.cpp>`__），
 完成 MLIR → LLVM IR → ORC JIT → 执行的完整链路。
 
 Toy Ch7 的 ``toyc.cpp`` （:ref:`mlir-09-09-04`）使用同一套 API，

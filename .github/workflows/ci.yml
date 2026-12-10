@@ -26,8 +26,25 @@ jobs:
       - name: Check RST syntax
         run: bash scripts/precommit-check.sh
 
+      - name: Check source links
+        run: python3 scripts/check-source-links.py
+
       - name: Build HTML
         run: make html SPHINXOPTS="-W"  # -W 将警告视为错误
+
+  verify-llvm-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install LLVM tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang llvm
+
+      - name: Verify LLVM examples
+        run: bash scripts/verify-llvm-examples.sh
 
   verify-mlir-examples:
     runs-on: ubuntu-latest

@@ -75,9 +75,9 @@ Dialect 层
 
 重点 Dialect 源码路径：
 
-- **builtin** — `BuiltinOps.td <file:///workspace/llvm-project/mlir/include/mlir/IR/BuiltinOps.td>`__
-- **func** — `FuncOps.td <file:///workspace/llvm-project/mlir/include/mlir/Dialect/Func/IR/FuncOps.td>`__
-- **arith** — `ArithOps.td <file:///workspace/llvm-project/mlir/include/mlir/Dialect/Arith/IR/ArithOps.td>`__
+- **builtin** — `BuiltinOps.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/BuiltinOps.td>`__
+- **func** — `FuncOps.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/Func/IR/FuncOps.td>`__
+- **arith** — `ArithOps.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/Arith/IR/ArithOps.td>`__
 - **scf** — `mlir/include/mlir/Dialect/SCF/IR/`
 - **linalg** — `mlir/include/mlir/Dialect/Linalg/IR/`
 
@@ -93,24 +93,24 @@ Conversion 层
      - 源码
      - 说明
    * - ``convert-linalg-to-loops``
-     - `Loops.cpp <file:///workspace/llvm-project/mlir/lib/Dialect/Linalg/Transforms/Loops.cpp>`__
+     - `Loops.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Dialect/Linalg/Transforms/Loops.cpp>`__
      - linalg → scf/affine 循环
    * - ``convert-scf-to-cf``
-     - `SCFToControlFlow.cpp <file:///workspace/llvm-project/mlir/lib/Conversion/SCFToControlFlow/SCFToControlFlow.cpp>`__
+     - `SCFToControlFlow.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Conversion/SCFToControlFlow/SCFToControlFlow.cpp>`__
      - scf → cf 控制流
    * - ``convert-arith-to-llvm``
-     - `ArithToLLVM.cpp <file:///workspace/llvm-project/mlir/lib/Conversion/ArithToLLVM/ArithToLLVM.cpp>`__
+     - `ArithToLLVM.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Conversion/ArithToLLVM/ArithToLLVM.cpp>`__
      - arith → LLVM Dialect
    * - ``convert-func-to-llvm``
-     - `FuncToLLVM.cpp <file:///workspace/llvm-project/mlir/lib/Conversion/FuncToLLVM/FuncToLLVM.cpp>`__
+     - `FuncToLLVM.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Conversion/FuncToLLVM/FuncToLLVM.cpp>`__
      - func → LLVM Dialect
 
 Pass 框架
 ==================
 
-- `Pass.h <file:///workspace/llvm-project/mlir/include/mlir/Pass/Pass.h>`__ — Pass 基类
-- `PassManager.h <file:///workspace/llvm-project/mlir/include/mlir/Pass/PassManager.h>`__ — Pass 调度
-- `PatternMatch.h <file:///workspace/llvm-project/mlir/include/mlir/IR/PatternMatch.h>`__ — Pattern Rewrite
+- `Pass.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Pass/Pass.h>`__ — Pass 基类
+- `PassManager.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Pass/PassManager.h>`__ — Pass 调度
+- `PatternMatch.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/PatternMatch.h>`__ — Pattern Rewrite
 
 与第一卷的衔接
 ==================
@@ -147,4 +147,4 @@ Toy Tutorial 阅读路线
    Ch5-Ch6: 降级到 LLVM Dialect（理解 Conversion）
    Ch7:     接入 ExecutionEngine（理解 JIT）
 
-入口：`mlir/examples/toy/ <file:///workspace/llvm-project/mlir/examples/toy/>`__
+入口：`mlir/examples/toy/ <https://github.com/llvm/llvm-project/tree/llvmorg-22.1.8/mlir/examples/toy>`__

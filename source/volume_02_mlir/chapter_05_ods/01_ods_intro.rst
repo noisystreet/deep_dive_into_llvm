@@ -200,8 +200,7 @@ Toy Tutorial：ODS 的完整实战
 ODS 最好的学习材料是 Toy Tutorial。在 Ch3 中，Toy 语言首次引入自定义 Dialect，
 其 ODS 定义位于：
 
-- `mlir/examples/toy/Ch3/include/toy/Dialect.td <file:///workspace/llvm-project/mlir/examples/toy/Ch3/include/toy/Dialect.td>`__
-- `mlir/examples/toy/Ch3/include/toy/Ops.td <file:///workspace/llvm-project/mlir/examples/toy/Ch3/include/toy/Ops.td>`__
+- `mlir/examples/toy/Ch3/include/toy/Ops.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/examples/toy/Ch3/include/toy/Ops.td>`__
 
 以 ``toy.mul`` 为例，ODS 中一行 ``let arguments = (ins F64Tensor:$lhs, F64Tensor:$rhs)`` ，
 ``mlir-tblgen`` 就会生成参数访问器、类型检查、解析/打印函数——

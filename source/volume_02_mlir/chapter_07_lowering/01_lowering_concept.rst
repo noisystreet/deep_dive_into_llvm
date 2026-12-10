@@ -146,12 +146,12 @@ MLIR 在每次降级步骤后会执行验证器：
 ======================================
 
 MLIR 的每个降级步骤对应一个独立的 Conversion Pass，注册在
-`Conversion/Passes.td <file:///workspace/llvm-project/mlir/include/mlir/Conversion/Passes.td>`__ 。
+`Conversion/Passes.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Conversion/Passes.td>`__ 。
 这种模块化组织正是前文"分而治之"工程优势的体现——
-``convert-scf-to-cf`` 的实现在 `SCFToControlFlow.cpp <file:///workspace/llvm-project/mlir/lib/Conversion/SCFToControlFlow/SCFToControlFlow.cpp>`__ ，
+``convert-scf-to-cf`` 的实现在 `SCFToControlFlow.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Conversion/SCFToControlFlow/SCFToControlFlow.cpp>`__ ，
 与 ``convert-arith-to-llvm`` 完全独立。
 
-Toy Tutorial Ch6 的 `LowerToLLVM.cpp <file:///workspace/llvm-project/mlir/examples/toy/Ch6/mlir/LowerToLLVM.cpp>`__
+Toy Tutorial Ch6 的 `LowerToLLVM.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/examples/toy/Ch6/mlir/LowerToLLVM.cpp>`__
 文件头用 ASCII 图描述了多条降级路径的汇合关系——这是理解渐进降级的最佳源码注释之一。
 
 动手验证

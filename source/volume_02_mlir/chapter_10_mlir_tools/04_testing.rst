@@ -169,7 +169,7 @@ MLIR 的测试框架建立在 LLVM 的 ``lit`` 之上。每个测试文件的 ``
 指定运行命令和 FileCheck 验证，与第一卷 :ref:`chapter-09-05-filecheck` 完全一致。
 
 ``mlir-reduce`` 的实现在
-`mlir/lib/Reducer/ <file:///workspace/llvm-project/mlir/lib/Reducer/>`__ 目录下，
+`mlir/lib/Reducer/ <https://github.com/llvm/llvm-project/tree/llvmorg-22.1.8/mlir/lib/Reducer>`__ 目录下，
 它通过二分删除 Operation 来最小化触发 bug 的 IR——
 类似 LLVM 的 ``llvm-reduce`` 。
 

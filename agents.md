@@ -57,7 +57,7 @@
 | `source/volume_01_llvm/index.rst` | 第一卷 LLVM 目录入口 |
 | `source/volume_01_llvm/preface/` | 前言：编写动机、目标读者、预备知识、全书结构 |
 | `source/volume_01_llvm/chapter_01_intro/` | LLVM 简介（历史、架构概览、Hello World） |
-| `source/volume_01_llvm/chapter_02_ir/` | LLVM IR 核心（IR 基础、指令集、元数据、模块结构） |
+| `source/volume_01_llvm/chapter_02_ir/` | LLVM IR 核心（IR 基础、指令集、元数据、模块结构、调试信息） |
 | `source/volume_01_llvm/chapter_03_frontend/` | 前端与 Clang（AST、CodeGen、Clang 架构） |
 | `source/volume_01_llvm/chapter_04_pass/` | LLVM Pass 框架（Pass 基础、分析 Pass、变换 Pass） |
 | `source/volume_01_llvm/chapter_05_opt/` | 优化通道（经典优化、内联、循环优化、向量化） |
@@ -71,18 +71,22 @@
 | `source/volume_02_mlir/chapter_01_mlir_overview/` | MLIR 概述与设计哲学 |
 | `source/volume_02_mlir/chapter_02_core_concepts/` | 核心概念（Operation、Type、Region、Location） |
 | `source/volume_02_mlir/chapter_03_dialects/` | 内置 Dialect（func、arith、scf、linalg、llvm） |
-| `source/volume_02_mlir/chapter_04_ods/` | ODS 与 TableGen（定义 Op、Trait、Interface） |
-| `source/volume_02_mlir/chapter_05_mlir_pass/` | MLIR Pass 框架（Pattern Rewrite、Dialect Conversion） |
-| `source/volume_02_mlir/chapter_06_lowering/` | Lowering（tensor → scf → llvm → IR） |
-| `source/volume_02_mlir/chapter_07_mlir_ml_frameworks/` | ML 框架集成（TOSA、StableHLO、Tiling、GPU） |
-| `source/volume_02_mlir/chapter_08_custom_dialect/` | 自定义 Dialect 设计与集成 |
-| `source/volume_02_mlir/chapter_09_mlir_tools/` | MLIR 工具链（mlir-opt、mlir-translate、mlir-cpu-runner） |
-| `source/volume_02_mlir/chapter_10_mlir_advanced/` | 进阶主题（并行、异步、Vector、JIT） |
+| `source/volume_02_mlir/chapter_04_extra_dialects/` | 更多重要 Dialect（memref、Bufferization、Transform、量化/稀疏） |
+| `source/volume_02_mlir/chapter_05_ods/` | ODS 与 TableGen（定义 Op、Trait、Interface） |
+| `source/volume_02_mlir/chapter_06_mlir_pass/` | MLIR Pass 框架（Pattern Rewrite、Dialect Conversion） |
+| `source/volume_02_mlir/chapter_07_lowering/` | Lowering（tensor → scf → llvm → IR） |
+| `source/volume_02_mlir/chapter_08_mlir_ml_frameworks/` | ML 框架集成（TOSA、StableHLO、Tiling、GPU） |
+| `source/volume_02_mlir/chapter_09_custom_dialect/` | 自定义 Dialect 设计与集成 |
+| `source/volume_02_mlir/chapter_10_mlir_tools/` | MLIR 工具链（mlir-opt、mlir-translate、mlir-cpu-runner） |
+| `source/volume_02_mlir/chapter_11_mlir_advanced/` | 进阶主题（并行、异步、Vector、JIT） |
+| `source/volume_02_mlir/appendix/` | 附录（代码阅读指南、Dialect 速查表） |
 | `examples/` | 可运行示例代码（按章节组织） |
 | `llvm-project/` | LLVM 源码（`.gitignore`，需单独克隆） |
 | `Makefile` | 构建入口（`make html` / `make clean`） |
 | `scripts/precommit-check.sh` | 预提交检查脚本（验证 RST 文档语法） |
-| `requirements.txt` | 构建依赖（sphinx, sphinx-rtd-theme, sphinxcontrib-mermaid） |
+| `requirements.txt` | 构建依赖（sphinx、sphinx-rtd-theme、sphinxcontrib-mermaid、jieba，版本已锁定） |
+| `scripts/check-source-links.py` | 源码链接检查（禁止 file:///，校验 GitHub permalink） |
+| `scripts/verify-llvm-examples.sh` | LLVM 示例编译/运行验证 |
 | `.readthedocs.yaml` | Read the Docs 构建配置 |
 | `LICENSE` | CC BY-SA 4.0 许可证 |
 | `.gitignore` | 版本控制忽略规则 |
@@ -99,7 +103,7 @@
    ```
 
    否则 pre-commit 检查不会自动生效。
-4. **引用源码**：使用绝对路径的 `file:///` 链接引用源码文件，格式为 `` `链接文本 <file:///绝对路径/文件>`__ ``
+4. **引用源码**：使用指向固定 tag 的 GitHub permalink 引用源码，格式为 `` `链接文本 <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/路径/文件>`__ ``（目录用 `tree`）。不要使用 `file:///` 本地路径
 5. **避免冗余**：不创建不必要的文件，优先编辑已有文件
 6. **代码示例**：在文档中引用代码时，说明其所属文件和行号范围
 7. **示例验证**：所有示例代码应保证可编译运行
@@ -112,7 +116,7 @@
 - 内容末尾标注生成日期和项目名称
 
 ### 引用规范
-- 引用源码文件使用绝对路径 markdown 链接
+- 引用源码文件使用 GitHub permalink（`blob` 文件 / `tree` 目录，固定 tag `llvmorg-22.1.8`）
 - 引用 API 或概念使用 `` ` `` 反引号标记
 - 关键代码片段应提供文件定位
 
@@ -154,13 +158,14 @@
 1. **第 1 章：MLIR 概述** — 什么是 MLIR、设计哲学
 2. **第 2 章：核心概念** — Operation、Type/Attribute、Region/Block、Location
 3. **第 3 章：内置 Dialect** — func、arith、scf/cf、tensor/linalg、llvm dialect
-4. **第 4 章：ODS 与 TableGen** — 定义 Op、Trait、Interface、类型与属性
-5. **第 5 章：MLIR Pass 框架** — PassManager、Pattern Rewrite、Dialect Conversion、Pipeline
-6. **第 6 章：Lowering** — tensor → scf → llvm → LLVM IR
-7. **第 7 章：ML 框架集成** — TOSA、StableHLO、Tiling/Fusion、GPU
-8. **第 8 章：自定义 Dialect** — 设计、定义 Op、Lowering 实现、集成
-9. **第 9 章：MLIR 工具链** — mlir-opt、mlir-translate、mlir-cpu-runner、测试
-10. **第 10 章：进阶主题** — SCF 并行、异步、Vector、JIT
+4. **第 4 章：更多重要 Dialect** — memref、Bufferization、Transform、量化与稀疏
+5. **第 5 章：ODS 与 TableGen** — 定义 Op、Trait、Interface、类型与属性
+6. **第 6 章：MLIR Pass 框架** — PassManager、Pattern Rewrite、Dialect Conversion、Pipeline
+7. **第 7 章：Lowering** — tensor → scf → llvm → LLVM IR
+8. **第 8 章：ML 框架集成** — TOSA、StableHLO、Tiling/Fusion、GPU
+9. **第 9 章：自定义 Dialect** — 设计、定义 Op、Lowering 实现、集成
+10. **第 10 章：MLIR 工具链** — mlir-opt、mlir-translate、mlir-cpu-runner、测试
+11. **第 11 章：进阶主题** — SCF 并行、异步、Vector、JIT
 
 ## 构建方法
 
@@ -178,7 +183,7 @@ make html
 
 ## Cursor Cloud specific instructions
 
-本项目是一个 **Sphinx 文档站点**（中文 LLVM 教程），"运行应用"即构建并预览 HTML 文档。依赖已由启动 update script (`pip install -r requirements.txt`) 安装好（`sphinx` / `sphinx-rtd-theme` / `sphinxcontrib-mermaid`）。常用命令见 `README.md` 与 `Makefile`，下面只记录非显而易见的注意事项：
+本项目是一个 **Sphinx 文档站点**（中文 LLVM 教程），"运行应用"即构建并预览 HTML 文档。依赖已由启动 update script (`pip install -r requirements.txt`) 安装好（`sphinx` / `sphinx-rtd-theme` / `sphinxcontrib-mermaid` / `jieba`，版本锁定）。常用命令见 `README.md` 与 `Makefile`，下面只记录非显而易见的注意事项：
 
 - **构建**：`make html`（产物在 `_build/html/`）。本地开发用 `make html` 即可；不要加 `-W`。CI（`.github/workflows/ci.yml`）使用 `make html SPHINXOPTS="-W"` 把警告当错误。
 - **预览**：`make serve` 会先构建再用 `python3 -m http.server` 启动预览，默认端口 8000（`PORT` 变量未设时为 8000）。也可直接 `cd _build/html && python3 -m http.server 8000`。

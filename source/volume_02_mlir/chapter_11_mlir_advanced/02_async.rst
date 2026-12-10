@@ -138,7 +138,7 @@ Async Dialect 在 MLIR 管道中的典型位置：
 ======================================
 
 ``async.execute`` 是 Async Dialect 的核心操作，其定义在
-`AsyncOps.td <file:///workspace/llvm-project/mlir/include/mlir/Dialect/Async/IR/AsyncOps.td>`__。
+`AsyncOps.td <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/Async/IR/AsyncOps.td>`__。
 
 TableGen 中的描述非常关键：
 
@@ -161,7 +161,7 @@ TableGen 中的描述非常关键：
 ======================================
 
 ``--async-to-async-runtime`` 由
-`AsyncToAsyncRuntime.cpp <file:///workspace/llvm-project/mlir/lib/Dialect/Async/Transforms/AsyncToAsyncRuntime.cpp>`__
+`AsyncToAsyncRuntime.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Dialect/Async/Transforms/AsyncToAsyncRuntime.cpp>`__
 实现。它将 ``async.execute`` 降级为对 ``_mlir_async_runtime_*`` 函数的调用，
 最终通过 ``--convert-async-runtime-to-llvm`` 映射到 LLVM IR。
 

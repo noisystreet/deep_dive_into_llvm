@@ -32,10 +32,10 @@ else:
 }
 
 ; GEP 指令示例
-define i32* @get_element(i32* %arr, i64 %index) {
+define ptr @get_element(ptr %arr, i64 %index) {
 entry:
-  %ptr = getelementptr i32, i32* %arr, i64 %index
-  ret i32* %ptr
+  %ptr = getelementptr i32, ptr %arr, i64 %index
+  ret ptr %ptr
 }
 
 ; 循环示例（使用 phi 节点）

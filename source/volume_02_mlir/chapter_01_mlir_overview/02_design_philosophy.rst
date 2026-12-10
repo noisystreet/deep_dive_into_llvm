@@ -117,7 +117,7 @@ Block Arguments 优于 PHI 节点
 ============================================
 
 MLIR 选择用 **Block Arguments**\ （块参数）而非 LLVM 的 **PHI 节点**\ 来
-表示 SSA 中的控制流汇合。`Rationale.md <file:///workspace/llvm-project/mlir/docs/Rationale/Rationale.md>`__
+表示 SSA 中的控制流汇合。`Rationale.md <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/docs/Rationale/Rationale.md>`__
 中列出了 5 个具体优势：
 
 **1. 消除"必须在顶部"的人为限制**
@@ -240,7 +240,7 @@ MLIR 的哲学总结
 ======================================
 
 "一切皆 Operation" 不只是一个概念，它在源码中有精确的实现。
-`Operation.h <file:///workspace/llvm-project/mlir/include/mlir/IR/Operation.h>`__
+`Operation.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/Operation.h>`__
 的注释详细描述了 Operation 的内存布局：
 
 .. code-block:: text
@@ -274,7 +274,7 @@ MLIR 的哲学总结
 设计决策：符号与类型的分离
 ======================================
 
-`Rationale.md <file:///workspace/llvm-project/mlir/docs/Rationale/Rationale.md>`__
+`Rationale.md <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/docs/Rationale/Rationale.md>`__
 中记录了一个重要的设计决策——**类型中不允许使用符号**\ （symbols）。
 
 当一个 tensor 或 memref 的维度在编译期未知时，用 ``?`` 表示，实际的
@@ -304,13 +304,13 @@ MLIR 的哲学总结
 
 **Operation** 的命名规则直接编码了 Dialect 归属。 ``Operation.h`` 中的注释说明：
 如果操作名包含 ``.`` ，点号前是 Dialect 名，点号后是操作名
-（`Operation.h <file:///workspace/llvm-project/mlir/include/mlir/IR/Operation.h>`__）。
+（`Operation.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/Operation.h>`__）。
 这就是为什么 ``scf.for`` 和 ``arith.addi`` 不需要额外的"所属方言"字段——
 名字本身就携带了类型信息。
 
 **Dialect** 则是 Operation 的"命名空间"和行为容器。
 ``Dialect.h`` 将其定义为"一组 MLIR 操作、类型和属性，以及整个组关联的行为"
-（`Dialect.h <file:///workspace/llvm-project/mlir/include/mlir/IR/Dialect.h>`__）。
+（`Dialect.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/Dialect.h>`__）。
 每个 Dialect 可以向框架注册：
 
 - 自定义操作的解析/打印逻辑
@@ -321,7 +321,7 @@ MLIR 的哲学总结
 第一类 Dialect 不是口号，而是 `DialectRegistry` 里的平等条目。
 
 **ODS 的"轻量级"哲学** ——有了 Dialect 和 Operation 的框架，那如何
-定义具体的 Operation？`OpDefinition.h <file:///workspace/llvm-project/mlir/include/mlir/IR/OpDefinition.h>`__
+定义具体的 Operation？`OpDefinition.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/OpDefinition.h>`__
 的文件头注释给出了答案：
 
 .. code-block:: cpp
@@ -332,7 +332,7 @@ MLIR 的哲学总结
 这个"light-weight implementation"（轻量级实现）是 MLIR 设计哲学中
 "务实"的另一个体现。在 ``.td`` 文件中用 ODS 声明式地描述 Operation：
 
-.. code-block:: tablegen
+.. code-block:: text
 
    def AddIOp : Op<"arith.addi"> {
      let summary = "integer addition operation";
@@ -350,7 +350,7 @@ ODS 会自动生成 C++ 的 ``AddIOp`` 类，开发者无需手写 ``class`` 定
 降级不是某个单一函数完成的，而是 **一串 Pass** 串联而成。
 以 ``scf.for`` → 控制流图为例， ``SCFToControlFlow.cpp`` 的文件头注释
 写得很直白：这个 Pass 将 ``scf.for`` 、 ``scf.if`` 转换为标准 CFG 操作
-（`SCFToControlFlow.cpp <file:///workspace/llvm-project/mlir/lib/Conversion/SCFToControlFlow/SCFToControlFlow.cpp>`__）。
+（`SCFToControlFlow.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Conversion/SCFToControlFlow/SCFToControlFlow.cpp>`__）。
 
 文件中用 ASCII 图详细描述了降级后 CFG 的结构——条件块、循环体块、出口块
 如何拼接。读懂这段注释，就理解了为什么上一节的 ``scf.for`` 示例

@@ -212,8 +212,8 @@ PassManager 会在每个 Pass 之后自动运行验证器。如果 IR 不合法�
 ======================================
 
 MLIR Pass 框架的核心接口在
-`Pass.h <file:///workspace/llvm-project/mlir/include/mlir/Pass/Pass.h>`__ 和
-`PassManager.h <file:///workspace/llvm-project/mlir/include/mlir/Pass/PassManager.h>`__ 。
+`Pass.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Pass/Pass.h>`__ 和
+`PassManager.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Pass/PassManager.h>`__ 。
 
 与第一卷 :ref:`chapter-04-03-new-pm` 的 LLVM ``PassManager`` 对比，MLIR 版
 的关键扩展是 ``nest<OpType>()`` ——允许在特定 Operation 的 Region 内
@@ -221,7 +221,7 @@ MLIR Pass 框架的核心接口在
 每个函数体内执行，而不影响 Module 级别的其他 Operation。
 
 ``mlir-opt`` 工具的入口在
-`mlir-opt.cpp <file:///workspace/llvm-project/mlir/tools/mlir-opt/mlir-opt.cpp>`__ ，
+`mlir-opt.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/tools/mlir-opt/mlir-opt.cpp>`__ ，
 它通过 ``MlirOptMain`` 解析命令行中的 ``--pass-pipeline`` 字符串，
 构建并运行 PassManager——详见 :ref:`mlir-11-09-01` 。
 

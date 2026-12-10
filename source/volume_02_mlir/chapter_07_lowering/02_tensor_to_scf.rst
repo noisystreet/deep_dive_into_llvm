@@ -148,8 +148,8 @@ linalg.generic 到 scf.for 的降级
 ``tensor`` 是不可变值语义， ``memref`` 是可变内存引用。二者之间的转换由
 One-Shot Bufferize Pass 完成，其实现分布在：
 
-- `OneShotAnalysis.cpp <file:///workspace/llvm-project/mlir/lib/Dialect/Bufferization/Transforms/OneShotAnalysis.cpp>`__ —— 分析阶段
-- `Bufferize.h <file:///workspace/llvm-project/mlir/include/mlir/Dialect/Bufferization/Transforms/Bufferize.h>`__ —— 对外接口
+- `OneShotAnalysis.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Dialect/Bufferization/Transforms/OneShotAnalysis.cpp>`__ —— 分析阶段
+- `Bufferize.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Dialect/Bufferization/Transforms/Bufferize.h>`__ —— 对外接口
 
 ``OneShotAnalysis.cpp`` 的文件头注释把流程拆为三个阶段，值得精读：
 
@@ -168,7 +168,7 @@ bufferization 会拒绝生成"需要返回新分配缓冲区"的函数（除非�
 ======================================
 
 ``linalg.generic`` 降级为 ``scf.for`` 的核心逻辑在
-`Loops.cpp <file:///workspace/llvm-project/mlir/lib/Dialect/Linalg/Transforms/Loops.cpp>`__。
+`Loops.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Dialect/Linalg/Transforms/Loops.cpp>`__。
 
 文件开头的 ``inlineRegionAndEmitStore`` 函数揭示了降级的本质：
 

@@ -229,4 +229,4 @@ LLVM 从第一天起就设计为 **交叉编译器**。在其他编译器中，�
 ``llc`` 是这个哲学的直接体现——它把后端的全部能力暴露给开发者，让"编译成
 机器码"这件事变得透明、可控、可调试。
 
-在源码中的位置：`llvm/tools/llc/llc.cpp <file:///workspace/llvm-project/llvm/tools/llc/llc.cpp>`__
+在源码中的位置：`llvm/tools/llc/llc.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/llvm/tools/llc/llc.cpp>`__

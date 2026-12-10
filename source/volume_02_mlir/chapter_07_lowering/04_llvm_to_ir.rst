@@ -156,7 +156,7 @@ mlir-cpu-runner
 ======================================
 
 前文示例代码的路径需要更正——实际实现位于
-`ModuleTranslation.cpp <file:///workspace/llvm-project/mlir/lib/Target/LLVMIR/ModuleTranslation.cpp>`__ ，
+`ModuleTranslation.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Target/LLVMIR/ModuleTranslation.cpp>`__ ，
 而非 ``llvm/lib/Target/`` 。
 
 文件头注释明确了职责：

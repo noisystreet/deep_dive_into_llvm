@@ -205,9 +205,9 @@ Partial Conversion 适用于分阶段降级——每个阶段只转换一部分 
 ======================================
 
 Dialect Conversion 的核心实现在
-`DialectConversion.cpp <file:///workspace/llvm-project/mlir/lib/Transforms/Utils/DialectConversion.cpp>`__ 。
+`DialectConversion.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/Transforms/Utils/DialectConversion.cpp>`__ 。
 接口头文件为
-`DialectConversion.h <file:///workspace/llvm-project/mlir/include/mlir/Transforms/DialectConversion.h>`__ 。
+`DialectConversion.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/Transforms/DialectConversion.h>`__ 。
 
 ``applyFullConversion`` 与 ``applyPartialConversion`` 的区别在于
 **合法化检查的时机和严格程度** ：

@@ -141,7 +141,7 @@ building and working with IRs。"
 MLIR 命名中的"多重含义"
 ==============================
 
-"MLIR" 这四个字母到底代表什么？官方的 `Rationale.md <file:///workspace/llvm-project/mlir/docs/Rationale/Rationale.md>`__
+"MLIR" 这四个字母到底代表什么？官方的 `Rationale.md <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/docs/Rationale/Rationale.md>`__
 开篇就给出了一个坦诚的回答：
 
 .. code-block:: text
@@ -165,7 +165,7 @@ MLIR 命名中的"多重含义"
 ========================
 
 MLIR 不仅继承了 LLVM 的 SSA 传统，还吸收了 **多面体编译** （polyhedral
-compilation）的核心思想。`Rationale.md <file:///workspace/llvm-project/mlir/docs/Rationale/Rationale.md>`__
+compilation）的核心思想。`Rationale.md <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/docs/Rationale/Rationale.md>`__
 中这样描述：
 
 .. code-block:: text
@@ -283,13 +283,13 @@ MLIR 的做法不是抛弃 LLVM IR，而是在它 **上方** 再铺几层语义�
 MLIR 所有 Dialect 的操作最终都建立在 ``Operation`` 类之上。源码注释直接点明了
 它的角色——"MLIR 中执行的基本单元"：
 
-`mlir/include/mlir/IR/Operation.h <file:///workspace/llvm-project/mlir/include/mlir/IR/Operation.h>`__
+`mlir/include/mlir/IR/Operation.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/Operation.h>`__
 
 其中有一段关键说明：操作名如果包含 ``.`` ，点号前面是 Dialect 名，后面是操作名。
 这就是为什么我们在 IR 中看到 ``arith.addi`` 、 ``scf.for`` 这样的命名格式——
 它不是语法糖，而是 MLIR 框架对 Dialect 的 **一等公民** 支持的直接体现。
 
-Dialect 本身的定义在 `mlir/include/mlir/IR/Dialect.h <file:///workspace/llvm-project/mlir/include/mlir/IR/Dialect.h>`__：
+Dialect 本身的定义在 `mlir/include/mlir/IR/Dialect.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/Dialect.h>`__：
 
 .. code-block:: cpp
 
@@ -303,7 +303,7 @@ MLIRContext：一切的中心
 ==============================
 
 所有 Dialect、Operation、Type 的"存活"离不开一个顶层容器——
-`MLIRContext <file:///workspace/llvm-project/mlir/include/mlir/IR/MLIRContext.h>`__。
+`MLIRContext <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/MLIRContext.h>`__。
 源码注释这样描述它：
 
 .. code-block:: cpp

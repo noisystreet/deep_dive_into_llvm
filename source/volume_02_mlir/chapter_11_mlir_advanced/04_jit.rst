@@ -138,8 +138,8 @@ JIT 中的性能优化
 ======================================
 
 ``mlir-cpu-runner`` 的核心是 ``ExecutionEngine`` 类，定义在
-`ExecutionEngine.h <file:///workspace/llvm-project/mlir/include/mlir/ExecutionEngine/ExecutionEngine.h>`__，
-实现在 `ExecutionEngine.cpp <file:///workspace/llvm-project/mlir/lib/ExecutionEngine/ExecutionEngine.cpp>`__。
+`ExecutionEngine.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/ExecutionEngine/ExecutionEngine.h>`__，
+实现在 `ExecutionEngine.cpp <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/lib/ExecutionEngine/ExecutionEngine.cpp>`__。
 
 文件头注释写得很清楚：
 

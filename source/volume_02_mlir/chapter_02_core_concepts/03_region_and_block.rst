@@ -185,8 +185,8 @@ Region 在 Lowering 过程中的变化
 源码走读：Region 与 Block 的实现
 ======================================
 
-Region 定义在 `Region.h <file:///workspace/llvm-project/mlir/include/mlir/IR/Region.h>`__ ，
-Block 定义在 `Block.h <file:///workspace/llvm-project/mlir/include/mlir/IR/Block.h>`__ 。
+Region 定义在 `Region.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/Region.h>`__ ，
+Block 定义在 `Block.h <https://github.com/llvm/llvm-project/blob/llvmorg-22.1.8/mlir/include/mlir/IR/Block.h>`__ 。
 
 Region 是 Block 的容器，一个 Operation 可以拥有零个或多个 Region。
 ``func.func`` 有一个 Region 包含函数体； ``scf.for`` 有一个 Region 包含循环体；
