@@ -69,7 +69,8 @@ jobs:
         run: bash scripts/verify-llvm-examples.sh
 
   verify-mlir-examples:
-    runs-on: ubuntu-latest
+    # apt.llvm.org 尚未提供 Ubuntu 26.04(resolute) 源，暂时固定在 24.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
